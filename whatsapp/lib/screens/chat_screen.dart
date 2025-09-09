@@ -1,14 +1,64 @@
 import 'package:flutter/material.dart';
-import 'package:whatsapp/screens/widgets/chats_widgets.dart';
+
+class ChatCard extends StatelessWidget {
+  final String name;
+  final String message;
+  final String time;
+
+  const ChatCard({
+    super.key,
+    required this.name,
+    required this.message,
+    required this.time,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      title: Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
+      subtitle: Text(message),
+      trailing: Text(
+        time,
+        style: const TextStyle(color: Colors.grey, fontSize: 12),
+      ),
+    );
+  }
+}
 
 class ChatScreen extends StatelessWidget {
   const ChatScreen({super.key});
 
+  final List<Map<String, String>> chats = const [
+    {
+      "name": "Ahmed Hassan",
+      "message": "Hey, how are you?",
+      "time": "10:20 AM",
+    },
+    {"name": "Mona Ali", "message": "Let’s meet tomorrow!", "time": "09:15 AM"},
+    {
+      "name": "Omar Khaled",
+      "message": "I’ll send the files tonight.",
+      "time": "Yesterday",
+    },
+    {
+      "name": "Sara Mohamed",
+      "message": "Call me when you’re free.",
+      "time": "Yesterday",
+    },
+    {
+      "name": "Youssef Adel",
+      "message": "Thanks for your help!",
+      "time": "Monday",
+    },
+    {"name": "Nourhan Fathy", "message": "😂😂😂", "time": "Sunday"},
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.grey[50],
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           'WhatsApp',
           style: TextStyle(
             color: Color(0xFF1dac66),
@@ -19,249 +69,53 @@ class ChatScreen extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () {},
-            icon: Icon(
-              Icons.camera_alt_outlined,
-              color: const Color.fromARGB(255, 0, 0, 0),
-            ),
+            icon: const Icon(Icons.camera_alt_outlined, color: Colors.black),
           ),
           IconButton(
             onPressed: () {},
-            icon: Icon(
-              Icons.more_vert,
-              color: const Color.fromARGB(255, 0, 0, 0),
+            icon: const Icon(Icons.more_vert, color: Colors.black),
+          ),
+        ],
+        backgroundColor: Colors.white,
+        elevation: 1,
+      ),
+      body: Column(
+        children: [
+          // Search bar
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Container(
+              decoration: BoxDecoration(
+                color: const Color(0xFFf6f5f3),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              height: 50,
+              alignment: Alignment.center,
+              child: const Row(
+                children: [
+                  SizedBox(width: 16),
+                  Icon(Icons.search, color: Colors.black54),
+                  SizedBox(width: 8),
+                  Text("Search or start new chat"),
+                ],
+              ),
+            ),
+          ),
+          // Chats
+          Expanded(
+            child: ListView.builder(
+              itemCount: chats.length,
+              itemBuilder: (context, index) {
+                final chat = chats[index];
+                return ChatCard(
+                  name: chat["name"]!,
+                  message: chat["message"]!,
+                  time: chat["time"]!,
+                );
+              },
             ),
           ),
         ],
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Center(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Color(0xFFf6f5f3),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                height: 50,
-                width: 380,
-                alignment: Alignment.center,
-                child: Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: 22),
-                      child: Icon(Icons.search),
-                    ),
-                    Text('  Ask Meta Al or Search'),
-                  ],
-                ),
-              ),
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-            ChatCard(
-              name: "Ahmed",
-              message: "hi",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-              time: "04:50",
-            ),
-          ],
-        ),
       ),
     );
   }

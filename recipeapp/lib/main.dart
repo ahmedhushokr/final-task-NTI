@@ -8,7 +8,10 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: const SplashScreen());
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: SplashScreen(),
+    );
   }
 }
 
@@ -32,7 +35,6 @@ class _RecipesScreenState extends State<RecipesScreen> {
         loading = false;
       });
     } catch (e) {
-      print('Error fetching recipes: $e');
       setState(() => loading = false);
     }
   }
@@ -46,17 +48,23 @@ class _RecipesScreenState extends State<RecipesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.grey.shade100,
       appBar: AppBar(
+        backgroundColor: Colors.purple.shade700,
         title: const Text(
-          'Recipes List',
-          style: TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
+          'Foodie World',
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
         ),
-        backgroundColor: Color.fromARGB(255, 255, 61, 2),
+        centerTitle: true,
       ),
       body: loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator(color: Colors.purple))
           : ListView.builder(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(16),
               itemCount: recipes.length,
               itemBuilder: (context, idx) {
                 final r = recipes[idx];
@@ -65,52 +73,79 @@ class _RecipesScreenState extends State<RecipesScreen> {
                     context,
                     MaterialPageRoute(builder: (_) => RecipeDetail(r)),
                   ),
-                  child: Card(
-                    elevation: 4,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                  child: Container(
+                    margin: const EdgeInsets.only(bottom: 18),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [Colors.purple.shade100, Colors.pink.shade50],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 8,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
                     ),
-                    margin: const EdgeInsets.symmetric(vertical: 10),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         ClipRRect(
                           borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(16),
+                            top: Radius.circular(20),
                           ),
                           child: Image.network(
                             r['image'],
                             width: double.infinity,
-                            height: 220,
+                            height: 200,
                             fit: BoxFit.cover,
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.all(12.0),
+                          padding: const EdgeInsets.all(14),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 r['name'],
                                 style: const TextStyle(
-                                  fontSize: 18,
+                                  fontSize: 20,
                                   fontWeight: FontWeight.bold,
+                                  color: Colors.black87,
                                 ),
                               ),
-                              const SizedBox(height: 6),
+                              const SizedBox(height: 8),
                               Row(
                                 children: [
-                                  const Icon(
-                                    Icons.timer,
+                                  Icon(
+                                    Icons.star,
+                                    color: Colors.amber.shade700,
                                     size: 18,
-                                    color: Colors.grey,
                                   ),
-                                  const SizedBox(width: 4),
+                                  Icon(
+                                    Icons.star,
+                                    color: Colors.amber.shade700,
+                                    size: 18,
+                                  ),
+                                  Icon(
+                                    Icons.star,
+                                    color: Colors.amber.shade700,
+                                    size: 18,
+                                  ),
+                                  Icon(
+                                    Icons.star_half,
+                                    color: Colors.amber.shade700,
+                                    size: 18,
+                                  ),
+                                  const SizedBox(width: 6),
                                   Text(
                                     "${r['cookTimeMinutes']} mins",
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 14,
-                                      color: Colors.grey,
+                                      color: Colors.grey.shade700,
                                     ),
                                   ),
                                 ],
@@ -135,41 +170,90 @@ class RecipeDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.grey.shade50,
       appBar: AppBar(
-        title: Text(recipe['name']),
-        backgroundColor: Colors.deepOrange,
+        backgroundColor: Colors.purple.shade700,
+        title: Text(
+          recipe['name'],
+          style: const TextStyle(color: Colors.white),
+        ),
+        centerTitle: true,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(12.0),
+        padding: const EdgeInsets.all(16),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(20),
                 child: Image.network(recipe['image']),
               ),
-              const SizedBox(height: 12),
-              Text(
-                'Ingredients:',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              const SizedBox(height: 20),
+              Wrap(
+                spacing: 8,
+                children: [
+                  Chip(
+                    label: const Text("Healthy"),
+                    backgroundColor: Colors.green.shade100,
+                  ),
+                  Chip(
+                    label: const Text("Quick"),
+                    backgroundColor: Colors.orange.shade100,
+                  ),
+                  Chip(
+                    label: const Text("Easy"),
+                    backgroundColor: Colors.blue.shade100,
+                  ),
+                ],
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 20),
+              const Text(
+                'Ingredients',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
+              const SizedBox(height: 8),
               ...List<Widget>.from(
-                (recipe['ingredients'] as List).map((i) => Text('• $i')),
+                (recipe['ingredients'] as List).map(
+                  (i) => Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: Text(
+                      "• $i",
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ),
+                ),
               ),
-              const SizedBox(height: 12),
-              Text(
-                'Instructions:',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              const SizedBox(height: 20),
+              const Text(
+                'Instructions',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 8),
               ...List<Widget>.from(
-                (recipe['instructions'] as List).map((s) => Text('• $s')),
+                (recipe['instructions'] as List).map(
+                  (s) => Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: Text(
+                      "• $s",
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ],
           ),

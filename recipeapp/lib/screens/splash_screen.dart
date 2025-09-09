@@ -10,44 +10,69 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   navTo() async {
-    await Future.delayed(
-      const Duration(seconds: 3),
-      () => Navigator.pushReplacement(
+    await Future.delayed(const Duration(seconds: 3), () {
+      Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => RecipesScreen()), // fixed
-      ),
-    );
+        PageRouteBuilder(
+          transitionDuration: const Duration(milliseconds: 900),
+          pageBuilder: (context, animation, secondaryAnimation) =>
+              RecipesScreen(),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            final fadeAnimation = CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeInOut,
+            );
+
+            return FadeTransition(opacity: fadeAnimation, child: child);
+          },
+        ),
+      );
+    });
   }
 
   @override
   void initState() {
     super.initState();
-    navTo(); // call function
+    navTo();
   }
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'Easy Recipes',
-              style: TextStyle(
-                fontSize: 40,
-                color: Color.fromARGB(255, 255, 61, 2),
+    return Scaffold(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFF6DD5FA), Color(0xFF8E54E9)], // أزرق -> بنفسجي
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.emoji_food_beverage, size: 100, color: Colors.white),
+              const SizedBox(height: 25),
+              const Text(
+                'Foodie Hub',
+                style: TextStyle(
+                  fontSize: 40,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  letterSpacing: 2,
+                ),
               ),
-            ),
-            SizedBox(height: 20),
-            Text(
-              'Fast and Healthy',
-              style: TextStyle(
-                fontSize: 18,
-                color: Color.fromARGB(255, 0, 0, 0),
+              const SizedBox(height: 15),
+              const Text(
+                'Your Tasty Journey Starts Here',
+                style: TextStyle(
+                  fontSize: 18,
+                  color: Colors.white70,
+                  fontStyle: FontStyle.italic,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

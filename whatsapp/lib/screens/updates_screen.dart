@@ -4,70 +4,67 @@ import 'package:whatsapp/screens/widgets/updates_widgets.dart';
 class UpdateScreen extends StatelessWidget {
   const UpdateScreen({super.key});
 
+  final List<Map<String, String>> updates = const [
+    {
+      "name": "User_01",
+      "image": "https://via.placeholder.com/150/808080/FFFFFF?text=?",
+    },
+    {
+      "name": "Anon_42",
+      "image": "https://via.placeholder.com/150/696969/FFFFFF?text=?",
+    },
+    {
+      "name": "Guest_99",
+      "image": "https://via.placeholder.com/150/A9A9A9/FFFFFF?text=?",
+    },
+    {
+      "name": "X_User",
+      "image": "https://via.placeholder.com/150/2F4F4F/FFFFFF?text=?",
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Updates', style: TextStyle(color: Colors.white)),
-        backgroundColor: Color(0xFF1dac66),
+        title: const Text('Updates', style: TextStyle(color: Colors.white)),
+        backgroundColor: const Color(0xFF1dac66),
       ),
       body: SingleChildScrollView(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            UpdateCard(
-              name: "Ahmed",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
+            const ListTile(
+              leading: CircleAvatar(
+                backgroundColor: Colors.grey,
+                child: Icon(Icons.person, color: Colors.white),
+              ),
+              title: Text("My Status"),
+              subtitle: Text("Tap to add status update"),
             ),
-            UpdateCard(
-              name: "Ahmed",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
+            const Divider(),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Text(
+                "Recent updates",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black54,
+                ),
+              ),
             ),
-            UpdateCard(
-              name: "Ahmed",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-            ),
-            UpdateCard(
-              name: "Ahmed",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-            ),
-            UpdateCard(
-              name: "Ahmed",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-            ),
-            UpdateCard(
-              name: "Ahmed",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-            ),
-            UpdateCard(
-              name: "Ahmed",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-            ),
-            UpdateCard(
-              name: "Ahmed",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-            ),
-            UpdateCard(
-              name: "Ahmed",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-            ),
-            UpdateCard(
-              name: "Ahmed",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
-            ),
-            UpdateCard(
-              name: "Ahmed",
-              image:
-                  "https://imgs.search.brave.com/tix5a7ai5YKJzoa4MnAuXVsN0j837ZpHVfFXRokpqk4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jcmlz/dGlhbm8tcm9uYWxk/by1yZWFsLW1hZHJp/ZC0yMDc3NTI1NS5q/cGc",
+            ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: updates.length,
+              separatorBuilder: (context, index) => const Divider(),
+              itemBuilder: (context, index) {
+                final update = updates[index];
+                return UpdateCard(
+                  name: update["name"]!,
+                  image: update["image"]!,
+                );
+              },
             ),
           ],
         ),
